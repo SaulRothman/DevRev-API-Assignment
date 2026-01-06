@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Light Simulator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- DevRev Plug SDK -->
+    <script
+      type="text/javascript"
+      src="https://plug-platform.devrev.ai/static/plug.js"
+    ></script>
+    <!-- Bypass ngrok warning by setting custom User-Agent via meta -->
+    <script>
+      // This helps bypass ngrok warning for initial page load
+      if (navigator.userAgent.includes('ngrok')) {
+        // If accessed via ngrok, ensure API calls include bypass header
+        window.ngrokBypass = true;
+      }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚦 Traffic Light Simulator</h1>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/debug">Debug Dashboard</a>
+                <a href="/api-docs">API Docs</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="traffic-light-container">
+                <div class="traffic-light">
+                    <div class="light red" id="red-light"></div>
+                    <div class="light yellow" id="yellow-light"></div>
+                    <div class="light green" id="green-light"></div>
+                </div>
+            </div>
+
+            <div class="status-display">
+                <h2>Current Status</h2>
+                <div class="status-info">
+                    <p><strong>Color:</strong> <span id="current-color">Loading...</span></p>
+                    <p><strong>Last Updated:</strong> <span id="current-timestamp">-</span></p>
+                </div>
+            </div>
+
+            <div class="controls">
+                <h2>Quick Actions</h2>
+                <div class="button-group">
+                    <button class="btn btn-red" onclick="setLight('RED')">Set RED</button>
+                    <button class="btn btn-yellow" onclick="setLight('YELLOW')">Set YELLOW</button>
+                    <button class="btn btn-green" onclick="setLight('GREEN')">Set GREEN</button>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="cycleLights()">Auto Cycle</button>
+                    <button class="btn btn-secondary" onclick="refreshStatus()">Refresh Status</button>
+                </div>
+            </div>
+
+            <div class="history-section">
+                <h2>Recent History</h2>
+                <div id="history-list">Loading...</div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    
+    <!-- DevRev Plug SDK Initialization -->
+    <script>
+      // Initialize Plug SDK
+      // Replace 'YOUR_UNIQUE_APP_ID' with your actual DevRev Plug App ID
+      // Get your App ID from: DevRev Settings > Support > Plug Settings > Configuration
+      if (typeof window.plugSDK !== 'undefined') {
+        window.plugSDK.init({
+          app_id: '{{ config.PLUG_APP_ID or "YOUR_UNIQUE_APP_ID" }}',
+          // Set to true if you don't want the chat widget to appear
+          // disable_plug_chat_window: false,
+        });
+      }
+    </script>
+</body>
+</html>
+

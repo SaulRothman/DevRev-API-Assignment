@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Dashboard - Traffic Light API</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/debug.css') }}">
+    <!-- DevRev Plug SDK -->
+    <script
+      type="text/javascript"
+      src="https://plug-platform.devrev.ai/static/plug.js"
+    ></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Debug Dashboard</h1>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/debug">Debug Dashboard</a>
+                <a href="/api-docs">API Docs</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="dashboard-header">
+                <div class="current-status-card">
+                    <h2>Current Traffic Light Status</h2>
+                    <div class="status-indicator">
+                        <div class="light-display" id="status-light"></div>
+                        <div class="status-text">
+                            <p><strong>Color:</strong> <span id="status-color">-</span></p>
+                            <p><strong>Updated:</strong> <span id="status-time">-</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls-panel">
+                    <button class="btn btn-primary" onclick="refreshLogs()">Refresh Logs</button>
+                    <button class="btn btn-secondary" onclick="clearLogs()">Clear Logs</button>
+                    <button class="btn btn-secondary" onclick="exportLogs()">Export JSON</button>
+                    <label class="auto-refresh">
+                        <input type="checkbox" id="auto-refresh" checked onchange="toggleAutoRefresh()">
+                        Auto-refresh (3s)
+                    </label>
+                </div>
+            </div>
+
+            <div class="filters">
+                <h3>Filters</h3>
+                <div class="filter-group">
+                    <input type="text" id="filter-endpoint" placeholder="Filter by endpoint..." onkeyup="applyFilters()">
+                    <select id="filter-method" onchange="applyFilters()">
+                        <option value="">All Methods</option>
+                        <option value="GET">GET</option>
+                        <option value="POST">POST</option>
+                        <option value="PUT">PUT</option>
+                        <option value="DELETE">DELETE</option>
+                    </select>
+                    <select id="filter-status" onchange="applyFilters()">
+                        <option value="">All Status Codes</option>
+                        <option value="200">200 OK</option>
+                        <option value="400">400 Bad Request</option>
+                        <option value="404">404 Not Found</option>
+                        <option value="500">500 Server Error</option>
+                    </select>
+                    <button class="btn btn-small" onclick="clearFilters()">Clear Filters</button>
+                </div>
+            </div>
+
+            <div class="logs-section">
+                <div class="logs-header">
+                    <h2>API Call Logs</h2>
+                    <span class="log-count" id="log-count">0 logs</span>
+                </div>
+                <div class="logs-table-container">
+                    <table class="logs-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Method</th>
+                                <th>Endpoint</th>
+                                <th>Request Payload</th>
+                                <th>Status</th>
+                                <th>Response</th>
+                                <th>Time (ms)</th>
+                                <th>IP Address</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logs-tbody">
+                            <tr>
+                                <td colspan="8" class="loading">Loading logs...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/debug.js') }}"></script>
+    
+    <!-- DevRev Plug SDK Initialization -->
+    <script>
+      // Initialize Plug SDK
+      // Replace 'YOUR_UNIQUE_APP_ID' with your actual DevRev Plug App ID
+      // Get your App ID from: DevRev Settings > Support > Plug Settings > Configuration
+      if (typeof window.plugSDK !== 'undefined') {
+        window.plugSDK.init({
+          app_id: '{{ config.PLUG_APP_ID or "YOUR_UNIQUE_APP_ID" }}',
+          // Set to true if you don't want the chat widget to appear
+          // disable_plug_chat_window: false,
+        });
+      }
+    </script>
+</body>
+</html>
+
